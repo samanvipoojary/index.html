@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mediscan | Daily QR Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f4f8; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; width: 320px; }
+        .logo { color: #0056b3; font-weight: bold; font-size: 1.5rem; margin-bottom: 10px; }
+        #qrcode { margin: 20px auto; padding: 10px; background: #fff; display: inline-block; border: 1px solid #eee; }
+        .date-label { color: #666; font-size: 0.9rem; margin-top: 10px; }
+        .status { color: #28a745; font-weight: 500; font-size: 0.8rem; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="logo">MEDISCAN</div>
+    <div id="qrcode"></div>
+    <div class="date-label" id="date-display"></div>
+    <p class="status">● Daily Code Generated</p>
+</div>
+
+<script>
+    function generateDailyQR() {
+        // 1. Get current date (YYYY-MM-DD)
+        const today = new Date().toISOString().split('T')[0];
+        
+        // 2. Create the unique data string for Mediscan
+        // You can change this URL or text to whatever you need to track
+        const qrData = `https://mediscan.com/records?date=${today}`;
+
+        // 3. Clear existing QR (if any) and generate new one
+        document.getElementById("qrcode").innerHTML = "";
+        new QRCode(document.getElementById("qrcode"), {
+            text: qrData,
+            width: 200,
+            height: 200,
+            colorDark : "#0056b3",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+
+        // 4. Update display text
+        document.getElementById("date-display").innerText = "ID: MEDI-" + today;
+    }
+
+    // Run on page load
+    window.onload = generateDailyQR;
+</script>
+
+</body>
+</html>
